@@ -1,0 +1,321 @@
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+  background-color: #0f0f0f;
+  color: #ffffff;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* 侧边栏样式 */
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background-color: #171717;
+  padding: 24px 0;
+  border-right: 1px solid #27272a;
+}
+
+.logo {
+  padding: 0 20px 32px 20px;
+  border-bottom: 1px solid #27272a;
+  margin-bottom: 16px;
+}
+
+.logo h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  margin: 0 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none; /* 去掉 <Link> 自带的下划线 */
+  color: #ffffff;        /* 去掉 <Link> 自带的蓝色文字 */
+  transition: background-color 0.2s ease;
+}
+
+.nav-item:hover {
+  background-color: #27272a;
+}
+
+.nav-item.active {
+  background-color: #27272a;
+  font-weight: 500;
+}
+
+.nav-icon {
+  font-size: 18px;
+}
+
+.nav-text {
+  font-size: 14px;
+}
+
+/* 主内容区样式 */
+.main-content {
+  margin-left: 240px;
+  flex: 1;
+  padding: 40px 60px;
+}
+
+/* 通用页面样式 */
+h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 32px;
+  color: #fafafa;
+}
+
+.empty-tip {
+  color: #71717a;
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* AI对话页面 */
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 80px);
+  justify-content: space-between;
+}
+
+.chat-container {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
+.answer-card {
+  background-color: #171717;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid #27272a;
+}
+
+.answer-header {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #fafafa;
+}
+
+.answer-content {
+  line-height: 1.6;
+  color: #e4e4e7;
+  margin-bottom: 20px;
+}
+
+.save-btn {
+  background-color: #27272a;
+  color: #fafafa;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.save-btn:hover {
+  background-color: #3f3f46;
+}
+
+.input-area {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.question-input {
+  flex: 1;
+  background-color: #171717;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: #fafafa;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.question-input:focus {
+  border-color: #52525b;
+}
+
+.send-btn {
+  background-color: #3f3f46;
+  color: #fafafa;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.send-btn:hover {
+  background-color: #52525b;
+}
+
+/* 知识库上传页面 */
+.upload-card {
+  background-color: #171717;
+  border-radius: 12px;
+  padding: 48px;
+  text-align: center;
+  border: 1px solid #27272a;
+}
+
+.file-input {
+  display: none;
+}
+
+.upload-btn {
+  display: inline-block;
+  background-color: #3f3f46;
+  color: #fafafa;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  margin-bottom: 16px;
+}
+
+.upload-btn:hover {
+  background-color: #52525b;
+}
+
+.upload-tip {
+  color: #71717a;
+  font-size: 14px;
+}
+
+/* 问答历史页面 */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.history-card {
+  background-color: #171717;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #27272a;
+}
+
+.history-question {
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: #fafafa;
+}
+
+.history-answer {
+  color: #a1a1aa;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.delete-btn {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.delete-btn:hover {
+  background-color: #b91c1c;
+}
+
+/* 个人笔记页面 */
+.note-editor {
+  margin-bottom: 32px;
+}
+
+.note-textarea {
+  width: 100%;
+  background-color: #171717;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 16px;
+  color: #fafafa;
+  font-size: 16px;
+  outline: none;
+  resize: vertical;
+  margin-bottom: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.note-textarea:focus {
+  border-color: #52525b;
+}
+
+.save-note-btn {
+  background-color: #3f3f46;
+  color: #fafafa;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.save-note-btn:hover {
+  background-color: #52525b;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.note-card {
+  background-color: #171717;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #27272a;
+}
+
+.note-content {
+  line-height: 1.5;
+  color: #e4e4e7;
+  margin-bottom: 16px;
+}
